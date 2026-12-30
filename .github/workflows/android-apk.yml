@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug-apk:
@@ -35,14 +35,27 @@ jobs:
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease
-      - name: Upload debug APK
+      - name: Prepare installable APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Epic-Duels-Android.apk
+      - name: Publish downloadable GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: epic-duels-build-${{ github.run_number }}
+          name: Epic Duels Android build ${{ github.run_number }}
+          body: |
+            Installable Android APK for Epic Duels.
+            Download Epic-Duels-Android.apk below.
+            This build is signed with the debug key for direct testing and installation. It is not a Play Store production-signed release.
+          prerelease: true
+          files: Epic-Duels-Android.apk
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: epic-duels-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Upload release APK
+      - name: Upload unsigned release APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: epic-duels-release-apk-unsigned
