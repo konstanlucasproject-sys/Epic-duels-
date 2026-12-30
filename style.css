@@ -257,3 +257,17 @@ nav button{min-height:58px;padding:9px 6px;font-size:11px;line-height:1.2}
     margin-top: 2px;
   }
 }
+
+@media (max-width: 760px) {
+  #fight .aim-help {
+    margin: 0;
+    padding: 9px 11px;
+    border: 2px solid #fff0a5;
+    border-radius: 13px;
+    background: #824795;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+  }
+}
