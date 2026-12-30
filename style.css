@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  --ink: #f7f5ff;
+  --muted: #a9b1ca;
+  --panel: rgba(22, 31, 57, .88);
+  --gold: #ffd166;
+  --blue: #54d6ff;
+  --red: #ff6b79;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0c1223; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+body { min-height: 100svh; display: grid; place-items: center; padding: 14px; overscroll-behavior: none; }
+button { font: inherit; }
+.game-shell { width: min(100%, 980px); position: relative; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 14px; }
+.brand { color: var(--gold); text-decoration: none; font-weight: 1000; letter-spacing: .12em; font-size: clamp(17px, 4vw, 23px); text-shadow: 0 2px 18px #ffbd4a55; }
+.icon-button { border: 1px solid #ffffff25; background: #ffffff10; color: white; border-radius: 12px; width: 42px; height: 42px; font-size: 25px; cursor: pointer; }
+.arena-wrap { position: relative; padding: 12px; border: 1px solid #ffffff20; border-radius: 22px; background: linear-gradient(145deg, #1a2748, #111a31 70%); box-shadow: 0 22px 70px #0008, inset 0 1px #ffffff18; }
+.status-row { display: flex; align-items: center; gap: 12px; padding: 2px 4px 12px; }
+.fighter-status { flex: 1; min-width: 0; }
+.fighter-name { display: block; font-size: 11px; font-weight: 900; letter-spacing: .16em; margin-bottom: 6px; color: var(--blue); }
+.enemy-status { text-align: right; }
+.enemy-status .fighter-name { color: var(--red); }
+.health-track { height: 9px; border-radius: 20px; overflow: hidden; background: #070d1c; border: 1px solid #ffffff18; }
+.health-fill { height: 100%; width: 100%; border-radius: inherit; transition: width .25s ease; }
+.player-fill { background: linear-gradient(90deg, #20b9ed, #73edff); }
+.enemy-fill { margin-left: auto; background: linear-gradient(90deg, #ff9a76, #ff526d); }
+.round-label { color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .12em; white-space: nowrap; }
+#arena { display: block; width: 100%; height: auto; border-radius: 14px; background: #91d8ef; touch-action: none; }
+.message { min-height: 36px; display: grid; place-items: center; text-align: center; color: #dce8ff; font-size: 13px; font-weight: 700; padding: 7px 4px 0; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 5px 4px; }
+.control-copy { display: flex; align-items: center; gap: 10px; }
+.control-icon { font-size: 24px; }
+.control-copy strong, .control-copy small, .power-readout span, .power-readout strong { display: block; }
+.control-copy strong { font-size: 11px; letter-spacing: .12em; color: var(--gold); }
+.control-copy small { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.power-readout { text-align: right; }
+.power-readout span { font-size: 9px; letter-spacing: .15em; color: var(--muted); }
+.power-readout strong { font-size: 20px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.result { position: absolute; inset: 56px 12px 12px; display: grid; place-items: center; border-radius: 20px; background: #080e20bF; backdrop-filter: blur(7px); }
+.hidden { display: none; }
+.result-card { text-align: center; padding: 28px; width: min(90%, 340px); border: 1px solid #ffffff25; border-radius: 22px; background: #1a2748; box-shadow: 0 20px 60px #0009; }
+.result-emoji { font-size: 48px; }
+.result-card h1 { margin: 8px 0; font-size: 34px; }
+.result-card p { color: var(--muted); margin: 0 0 22px; }
+.primary-button { border: 0; border-radius: 13px; padding: 14px 24px; background: linear-gradient(90deg, #ffbd4a, #ffe08a); color: #282039; font-weight: 1000; letter-spacing: .08em; cursor: pointer; width: 100%; }
+@media (max-width: 520px) {
+  body { padding: 8px; align-items: start; }
+  .topbar { padding: 5px 3px 10px; }
+  .arena-wrap { padding: 8px; border-radius: 17px; }
+  .status-row { gap: 8px; padding-bottom: 8px; }
+  .message { font-size: 11px; }
+  .controls { padding-top: 12px; }
+  .control-copy small { max-width: 190px; line-height: 1.35; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  body { padding: 5px; }
+  .game-shell { width: min(100%, 900px); }
+  .topbar { padding: 0 3px 5px; }
+  .icon-button { width: 34px; height: 34px; }
+  .arena-wrap { padding: 7px; }
+  .status-row { padding-bottom: 5px; }
+  .message { min-height: 24px; padding-top: 2px; }
+  .controls { padding-top: 5px; }
+}
