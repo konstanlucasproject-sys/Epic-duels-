@@ -1,0 +1,17 @@
+{
+  "name": "epic-duels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Epic Duels browser and Android game",
+  "scripts": {
+    "build:web": "node scripts/copy-web.mjs",
+    "android:prepare": "npm run build:web && cap add android && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
