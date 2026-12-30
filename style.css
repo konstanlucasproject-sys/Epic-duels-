@@ -331,3 +331,5 @@ nav button,.home-bottom button{background:linear-gradient(145deg,#233a52,#101d30
  #fight canvas#arena{border-radius:13px}
 }
 @media(prefers-reduced-motion:reduce){.banner:before{animation:none}}
+
+.online-note{margin:10px 0;padding:12px 14px;border:2px solid #ffe08a;border-radius:14px;background:#6d397f;color:#fff;font-weight:800;text-align:center;box-shadow:0 4px 0 #51296a}
