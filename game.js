@@ -67,3 +67,14 @@ c.addEventListener('pointerdown',e=>{if(turn!=='player'||shot||over)return;let q
 c.addEventListener('pointermove',e=>{if(aiming)aim=pt(e)});c.addEventListener('pointerup',e=>{if(aiming)fire(pt(e))});c.addEventListener('pointercancel',()=>{aiming=false;aim=null});
 $('second-chance').onclick=()=>{if(usedSecondChance||s.coins<100)return;s.coins-=100;usedSecondChance=true;php=50;$('php').style.width='50%';$('second-chance').classList.add('hidden');$('result').classList.add('hidden');turn='player';shot=null;aiming=false;$('message').textContent='Второй шанс куплен! У тебя 50% здоровья. Твой ход!';save()};$('battle').onclick=()=>{mode='campaign';reset();show('fight')};$('again').onclick=()=>{if(over&&ehp<=0&&mode==='campaign'&&currentLevel<12)currentLevel=Math.min(12,currentLevel+1);if(mode==='league'){let pool=['rook','ember','shade','bone','rocket','frost','queen','dragon','star','king'];enemyId=pool[Math.min(pool.length-1,Math.floor(s.leaguePoints/55))]}reset()};$('result-back').onclick=()=>{if(mode==='league'){leagueCards();show('league')}else{levelCards();show('levels')}};save();show('menu');loop();
 })();
+/* Dismiss the startup splash after the initial scene has appeared. */
+(() => {
+  const splash = document.getElementById('startup-loader');
+  if (!splash) return;
+  const dismiss = () => window.setTimeout(() => {
+    splash.classList.add('is-hidden');
+    window.setTimeout(() => splash.remove(), 500);
+  }, 1850);
+  if (document.readyState === 'complete') dismiss();
+  else window.addEventListener('load', dismiss, { once: true });
+})();
