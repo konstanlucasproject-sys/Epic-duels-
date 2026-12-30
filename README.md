@@ -12,7 +12,7 @@
 - За прохождение уровня начисляются монеты.
 
 ## Герои и другие режимы
-- 21 герой для коллекции: Sigma, Маг, Фиолетовый маг, Мистер Потейто и ещё 17 бойцов.
+- 23 героя для коллекции: Sigma, Маг, Фиолетовый маг, Мистер Потейто и ещё 17 бойцов.
 - Sigma — первый бесплатный герой. Новые герои открываются за монеты или могут выпасть из рулетки.
 - У каждого героя свой визуальный стиль, цена и множитель силы выстрела.
 - Дуэли: потяни от героя назад, чтобы выбрать направление и силу, затем отпусти.
@@ -51,3 +51,11 @@ The repository includes an Android packaging workflow. Pushes to `main` and manu
 ## Online multiplayer
 
 Real-time matchmaking requires a dedicated backend project with authentication, a matchmaking queue, and authoritative match state. The game must not present bot matches as online matches. Backend connection is not yet configured.
+
+
+## Automated checks and release notes
+
+- `npm run check` validates JavaScript syntax, DOM references, 23 hero entries, weapon data, 12 campaign levels and battle UI regressions.
+- GitHub Actions runs checks before creating the Android debug APK.
+- The current league is a solo ranked mode against an in-game opponent; real-time online matchmaking and server synchronization are not connected yet.
+- The APK workflow creates a debug build. A public release requires a signed release build.
