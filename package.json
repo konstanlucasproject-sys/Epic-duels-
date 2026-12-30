@@ -5,7 +5,8 @@
   "description": "Epic Duels browser and Android game",
   "scripts": {
     "build:web": "node scripts/copy-web.mjs",
-    "android:prepare": "npm run build:web && cap add android && cap sync android"
+    "android:prepare": "npm run build:web && cap add android && cap sync android",
+    "check": "node --check game.js && node scripts/check-game.mjs"
   },
   "dependencies": {
     "@capacitor/android": "latest",
