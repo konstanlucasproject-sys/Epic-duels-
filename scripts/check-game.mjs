@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync('index.html','utf8');
+const js=readFileSync('game.js','utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(ids.length,new Set(ids).size,'Duplicate HTML IDs');
+for(const [,id] of js.matchAll(/\$\('([a-zA-Z0-9_-]+)'\)/g)) assert(ids.includes(id),`Missing HTML element #${id}`);
+const heroes=[...js.matchAll(/^\['([a-z0-9_-]+)','([^']+)'/gm)];
+assert.equal(heroes.length,23,`Expected 23 heroes, found ${heroes.length}`);
+const gear=js.match(/const gear=\{([\s\S]*?)\};/); assert(gear,'Missing weapon data');
+for(const [,id] of heroes) assert(new RegExp('(?:^|[,\\{])'+id+':\\[').test(gear[1]),`Missing weapon for ${id}`);
+const levels=js.match(/const levels=\[([\s\S]*?)\];/); assert(levels,'Missing campaign levels');
+assert.equal((levels[1].match(/\],\[/g)||[]).length+1,12,'Expected 12 campaign levels');
+assert(js.includes("'Награда: '+coinsReward+' монет.'"),'Campaign reward display regression');
+assert(js.includes("childNodes[0].textContent"),'Round label regression');
+assert(html.includes('id="startup-loader"'),'Missing startup loading screen');
+console.log('Epic Duels checks passed: 23 heroes, 12 levels, unique DOM IDs, weapons and battle UI.');
