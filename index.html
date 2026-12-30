@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="Epic Duels — a tiny archery showdown.">
+  <title>Epic Duels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Epic Duels home">⚔️ EPIC DUELS</a>
+      <button id="restart" class="icon-button" type="button" aria-label="Restart match">↻</button>
+    </header>
+
+    <section class="arena-wrap" aria-label="Game arena">
+      <div class="status-row">
+        <div class="fighter-status">
+          <span class="fighter-name">YOU</span>
+          <div class="health-track"><div id="player-health" class="health-fill player-fill"></div></div>
+        </div>
+        <div class="round-label">DUEL <span id="round">01</span></div>
+        <div class="fighter-status enemy-status">
+          <span class="fighter-name">RIVAL</span>
+          <div class="health-track"><div id="enemy-health" class="health-fill enemy-fill"></div></div>
+        </div>
+      </div>
+      <canvas id="arena" width="900" height="520" aria-label="Archery duel game. Drag from your archer to aim and release to shoot."></canvas>
+      <div id="message" class="message" role="status">Drag from your archer to aim. Release to shoot!</div>
+    </section>
+
+    <footer class="controls">
+      <div class="control-copy">
+        <span class="control-icon">☝️</span>
+        <span><strong>YOUR TURN</strong><small>Touch and drag to aim · Release to fire</small></span>
+      </div>
+      <div class="power-readout"><span>POWER</span><strong id="power">0%</strong></div>
+    </footer>
+    <div id="result" class="result hidden">
+      <div class="result-card">
+        <div id="result-emoji" class="result-emoji">🏆</div>
+        <h1 id="result-title">Victory!</h1>
+        <p id="result-copy">The arena is yours.</p>
+        <button id="play-again" class="primary-button" type="button">PLAY AGAIN</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
