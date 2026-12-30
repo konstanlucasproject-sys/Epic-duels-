@@ -42,3 +42,12 @@
 ## Обновлённый интерфейс
 
 Главное меню оформлено как яркая мультяшная арена: верхняя панель валют, центральная карточка героя, боковые кнопки событий, крупная кнопка игры и быстрые переходы в магазин, библиотеку и задания. Библиотека показывает карточки коллекции и отдельную карточку выбранного бойца с уровнем силы и закреплённым фирменным оружием. Магазин показывает цену, силу и оружие до покупки. В бою отображаются круглые портреты бойцов, полосы здоровья и название режима/уровня. Интерфейс адаптируется под телефон.
+
+
+## Android APK
+
+The repository includes an Android packaging workflow. Pushes to `main` and manual workflow runs build a debug APK with Capacitor and upload it as a GitHub Actions artifact named `epic-duels-debug-apk`. This is a test APK, not a Play Store-signed release. See `.github/workflows/android-apk.yml`.
+
+## Online multiplayer
+
+Real-time matchmaking requires a dedicated backend project with authentication, a matchmaking queue, and authoritative match state. The game must not present bot matches as online matches. Backend connection is not yet configured.
