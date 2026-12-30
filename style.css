@@ -139,3 +139,15 @@ canvas{background:#ff997e;border:5px solid #fff0a5;box-shadow:0 7px #b94050}
 @keyframes mage-float{to{transform:translateY(-13px)}}@keyframes embers-rise{to{background-position:0 -170px}}
 @media(max-width:600px){.splash-mage{font-size:clamp(90px,27vw,170px)}.splash-center strong{font-size:clamp(34px,10vw,62px);padding:8px 12px}.splash-center small{font-size:8px}.splash-half>b{max-width:95%;padding:6px 5px}}
 @media(prefers-reduced-motion:reduce){.splash-mage,.splash-half:before{animation:none}}
+
+/* Themed character collections and coin-only reward chests */
+.collection-heading{grid-column:1/-1;margin:18px 0 4px;padding:10px 16px;border:2px solid #e8c0ff;border-radius:22px;background:linear-gradient(90deg,#51308f,#a34bc4,#51308f);color:#fff;font-weight:1000;text-align:center;text-shadow:0 2px 3px #3a155f;box-shadow:0 4px 0 #512477}
+.locked-hero{filter:saturate(.6);opacity:.82;position:relative}.locked-hero:after{content:"🔒";position:absolute;right:7px;top:7px;padding:3px 6px;border-radius:12px;background:#d9efff}
+.chest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px auto;max-width:1000px}
+.chest-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px;border:4px solid #6c36a5;border-radius:24px;background:linear-gradient(180deg,#8c3cc4,#4d198d);color:#fff;text-align:center;box-shadow:0 8px 0 #35105f}
+.chest-card.featured{transform:translateY(-9px);border-color:#ffdc49;background:linear-gradient(180deg,#a84de1,#5d1b9d)}
+.chest-art{font-size:clamp(62px,10vw,110px);line-height:1.2;filter:drop-shadow(0 8px 2px #291052)}
+.chest-card h3{margin:0;color:#ffe45c}.chest-card small{min-height:32px}
+.chest-card button{width:100%;padding:12px 5px;border:3px solid #fff;border-radius:24px;background:linear-gradient(#13baff,#0076dc);color:white;font-weight:1000;box-shadow:0 4px 0 #064d9a}
+.chest-note{padding:12px;border-radius:14px;background:#fff2b0;color:#5a327b;font-weight:900;text-align:center}
+@media(max-width:650px){.chest-grid{grid-template-columns:1fr;max-width:360px}.chest-card.featured{transform:none}}
