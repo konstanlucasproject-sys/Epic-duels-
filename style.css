@@ -216,3 +216,44 @@ nav button{min-height:58px;padding:9px 6px;font-size:11px;line-height:1.2}
  #fight canvas{grid-column:1/-1;max-height:62dvh}
  #fight #message,#fight .stats,#fight>.back{grid-column:1/-1}
 }
+
+
+/* Mobile duel screen: use the portrait viewport instead of leaving a large empty panel. */
+@media (max-width: 760px) and (orientation: portrait) {
+  #fight.screen {
+    min-height: calc(100svh - 66px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+  }
+  #fight .health {
+    flex: 0 0 auto;
+  }
+  #fight canvas#arena {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: clamp(270px, 43svh, 410px);
+    margin: 4px auto 0;
+    touch-action: none;
+  }
+  #fight #message {
+    min-height: 38px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #fight .stats {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: #ffffff38;
+    font-size: 13px;
+  }
+  #fight > .back {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+}
