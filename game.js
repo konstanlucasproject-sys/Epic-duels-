@@ -127,7 +127,7 @@
     const speed = Math.min(15, Math.max(5, strength || length / 18));
     projectile = {
       x: from.x, y: from.y,
-      vx: dx / length * speed * (owner === "enemy" ? -1 : 1),
+      vx: dx / length * speed,
       vy: dy / length * speed,
       owner
     };
