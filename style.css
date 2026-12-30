@@ -151,3 +151,68 @@ canvas{background:#ff997e;border:5px solid #fff0a5;box-shadow:0 7px #b94050}
 .chest-card button{width:100%;padding:12px 5px;border:3px solid #fff;border-radius:24px;background:linear-gradient(#13baff,#0076dc);color:white;font-weight:1000;box-shadow:0 4px 0 #064d9a}
 .chest-note{padding:12px;border-radius:14px;background:#fff2b0;color:#5a327b;font-weight:900;text-align:center}
 @media(max-width:650px){.chest-grid{grid-template-columns:1fr;max-width:360px}.chest-card.featured{transform:none}}
+
+
+/* Mobile-first portrait layout and touch-safe game HUD */
+html{min-height:100%;background:#ffb36b}
+body{min-height:100svh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:none}
+.shell{min-height:100svh;min-height:100dvh;width:100%;max-width:760px;margin:0 auto;padding:0 12px calc(18px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;height:54px;padding:8px 4px;background:linear-gradient(180deg,#ffe45a 65%,#ffe45a00);backdrop-filter:blur(8px)}
+button{min-height:44px;touch-action:manipulation}
+.screen:not(#menu){min-height:calc(100dvh - 70px);margin-bottom:12px}
+#menu{padding-top:8px}
+.currency-bar{position:static;justify-content:center;gap:7px;margin:0 auto 10px;max-width:100%}
+.currency-bar span{min-width:0;flex:1;padding:7px 8px;font-size:12px}
+.home-stage{min-height:0;grid-template-columns:46px minmax(0,1fr) 46px;gap:5px}
+.event-rail{gap:10px}
+.event-rail div{width:44px;height:58px;border-radius:15px;font-size:20px}
+.banner{min-height:340px;padding:22px 8px;border-radius:24px}
+.banner h1{font-size:clamp(48px,14vw,76px);margin:18px 0 10px}
+.banner p{font-size:13px}
+.hero-showcase{height:74px;gap:6px}
+.showcase-face{font-size:50px}
+.showcase-orbit{font-size:20px}
+.hero-showcase small{font-size:8px;padding:5px 7px}
+#play{min-height:54px;font-size:23px}
+nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+nav button{min-height:58px;padding:9px 6px;font-size:11px;line-height:1.2}
+.home-bottom{gap:7px;padding:10px 0}
+.home-bottom button{min-width:0;flex:1;padding:10px 4px;font-size:10px}
+.tagline{font-size:11px}
+#fight{display:none}
+#fight.active{display:flex;flex-direction:column;gap:8px}
+#fight .health{width:100%;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);padding:8px;gap:5px}
+#fight .health #level-name{max-width:56px;font-size:8px;line-height:1.2}
+#fight canvas{width:100%;height:auto;max-height:48dvh;object-fit:contain;touch-action:none;margin:0}
+#fight #message{margin:2px 0;min-height:34px;font-size:12px}
+#fight .stats{margin:0;padding:8px;border-radius:14px;background:#fff2b0}
+#fight>.back{width:100%;margin-top:auto}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible}
+.hero{min-width:0;min-height:148px;padding:9px}
+.hero small{overflow-wrap:anywhere}
+.library-layout{grid-template-columns:1fr}
+.hero-detail{order:-1}
+.level-list{grid-template-columns:1fr;max-height:none}
+.chest-grid{grid-template-columns:1fr;max-width:360px}
+.chest-card.featured{transform:none}
+.quest{align-items:flex-start;flex-wrap:wrap}
+.quest button{margin-left:auto}
+.overlay{position:fixed;inset:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);z-index:100}
+.startup-loader{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.element-splash{min-height:100dvh}
+@media(min-width:700px){
+ .shell{max-width:1120px;padding-left:22px;padding-right:22px}
+ .home-stage{grid-template-columns:80px minmax(0,1fr) 80px;min-height:390px}
+ .event-rail div{width:72px;height:78px}
+ .banner{min-height:380px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #fight canvas{max-height:58dvh}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body{padding-top:0}
+ .shell{max-width:1100px}
+ #fight.active{display:grid;grid-template-columns:1fr 2fr;align-items:start}
+ #fight .health{grid-column:1/-1}
+ #fight canvas{grid-column:1/-1;max-height:62dvh}
+ #fight #message,#fight .stats,#fight>.back{grid-column:1/-1}
+}
