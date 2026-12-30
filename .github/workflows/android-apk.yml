@@ -29,6 +29,24 @@ jobs:
         run: npm run check
       - name: Prepare Android project
         run: npm run android:prepare
+      - name: Force portrait phone orientation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          source = manifest.read_text()
+          pattern = r'<activity\b(?=[^>]*android:name="\.MainActivity")[^>]*>'
+          match = re.search(pattern, source)
+          if not match:
+              raise SystemExit('MainActivity entry not found in AndroidManifest.xml')
+          tag = match.group(0)
+          if 'android:screenOrientation=' not in tag:
+              updated = tag[:-1] + ' android:screenOrientation="portrait">'
+              source = source[:match.start()] + updated + source[match.end():]
+              manifest.write_text(source)
+          print('Android orientation locked to portrait.')
+          PY
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
