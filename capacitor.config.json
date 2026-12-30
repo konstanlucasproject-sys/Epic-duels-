@@ -1,0 +1,6 @@
+{
+  "appId": "com.epicduels.game",
+  "appName": "Epic Duels",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
