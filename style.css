@@ -114,3 +114,28 @@ canvas{background:#ff997e;border:5px solid #fff0a5;box-shadow:0 7px #b94050}
 @keyframes loader-fill{to{width:100%}}@keyframes hero-bob{to{transform:translateY(-12px)}}@keyframes snowfall{to{background-position:12px 180px,55px 230px}}
 @media(max-width:600px){.loader-fighters{top:44%}.loader-bottom{bottom:12%}.loader-track{height:24px}.loader-logo{top:12%}}
 @media(prefers-reduced-motion:reduce){.loader-track i{animation-duration:.4s}.loader-fighters,.loader-sky:before{animation:none}}
+
+/* Permanent elemental split loading identity: ice mage vs fire mage */
+.startup-loader{background:#101b48}
+.element-splash{position:relative;width:100%;height:100%;min-height:520px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#15234d}
+.splash-half{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.splash-ice{background:radial-gradient(ellipse at 50% 55%,#aaf4ff 0%,#2a9ce9 50%,#143c9b 100%);border-right:4px solid #fff}
+.splash-fire{background:radial-gradient(ellipse at 50% 55%,#ffe47a 0%,#f46b27 48%,#8d1748 100%)}
+.splash-half:before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#fff 2px,transparent 3px);background-size:45px 49px;animation:snowfall 8s linear infinite}
+.splash-fire:before{background-image:radial-gradient(#ffe49b 2px,transparent 3px);animation:embers-rise 6s linear infinite}
+.splash-weather{position:absolute;top:10%;font-size:clamp(25px,6vw,65px);letter-spacing:10px;color:#fff;text-shadow:0 4px 10px #164f9a}
+.splash-fire .splash-weather{text-shadow:0 4px 10px #942b12}
+.splash-mage{position:relative;z-index:1;font-size:clamp(100px,23vw,245px);line-height:1.2;filter:drop-shadow(0 14px 0 #122b6c88);animation:mage-float 2s ease-in-out infinite alternate}
+.splash-fire .splash-mage{filter:drop-shadow(0 14px 0 #842d2188);animation-delay:.4s}
+.splash-half>b{position:relative;z-index:1;margin-top:12px;padding:8px 13px;border:3px solid #fff;border-radius:20px;background:#124d9acc;color:#fff;font-size:clamp(11px,2.4vw,23px);text-align:center;text-shadow:0 2px 3px #15346d}
+.splash-fire>b{background:#a52e24cc}
+.splash-center{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-3deg);z-index:3;display:grid;justify-items:center;text-align:center;white-space:nowrap}
+.splash-center strong{padding:10px 24px;border:5px solid #fff;border-radius:28px;background:linear-gradient(145deg,#432c9b,#922b94);box-shadow:0 9px 0 #24124f,0 14px 30px #1a174d99;color:#ffdf42;font-size:clamp(38px,9vw,100px);line-height:.83;letter-spacing:-3px;text-shadow:4px 5px #45206f,-2px -2px #45206f}
+.splash-center small{margin-top:15px;padding:7px 14px;border-radius:18px;background:#fff;color:#2e2469;font-size:clamp(9px,1.8vw,15px);font-weight:1000}
+.splash-progress{position:absolute;z-index:4;bottom:7%;left:50%;transform:translateX(-50%);width:min(72%,600px);text-align:center;color:#fff;text-shadow:0 3px 6px #172c63;font-weight:1000}
+.splash-progress>b{font-size:clamp(14px,3vw,24px)}
+.splash-progress>div{height:25px;margin-top:9px;padding:3px;border:3px solid #fff;border-radius:25px;background:#29215d;box-shadow:0 5px #19103e}
+.splash-progress i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#4dd8ff,#ffe64d,#ff7037);animation:loader-fill 1.8s ease-out forwards}
+@keyframes mage-float{to{transform:translateY(-13px)}}@keyframes embers-rise{to{background-position:0 -170px}}
+@media(max-width:600px){.splash-mage{font-size:clamp(90px,27vw,170px)}.splash-center strong{font-size:clamp(34px,10vw,62px);padding:8px 12px}.splash-center small{font-size:8px}.splash-half>b{max-width:95%;padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){.splash-mage,.splash-half:before{animation:none}}
